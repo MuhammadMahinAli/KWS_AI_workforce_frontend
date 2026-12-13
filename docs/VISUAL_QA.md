@@ -28,3 +28,7 @@ All tested routes (`/today`, `/prospects`, `/calls`, `/ai-employee`, `/settings`
 ## Final Visual Test Verification
 
 - `npm run test:visual`: `2 passed` (`32.7s`) — captured 20 Next.js screenshots in `tests/visual/converted-screenshots/` (`1440×1024` desktop and `390×884` mobile), verified 0 broken images, verified 0 horizontal overflow on all 20 screenshots, and verified the 9-viewport responsive overflow matrix across primary routes. Re-inspected `today_dashboard_mobile.png` and `campaign_creation_5_stage_desktop.png` after the `globals.css` / `MaterialIcon.tsx` fix.
+
+## Connected Billie Chat regression
+
+The two visual checks passed in Demonstration Mode from a clean staged checkout. They captured all 20 screens and checked image loading and overflow at the nine viewport widths. The first cold run reached the screenshot test's 30-second deadline. The suite now allows 90 seconds for initial route compilation and capture.

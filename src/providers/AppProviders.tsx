@@ -1,9 +1,15 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import type { AppMode } from "@/types/kws";
 import { useUiStore } from "@/stores/ui-store";
+
+const AppModeContext = createContext<AppMode>("demo");
+
+export function useAppMode() {
+  return useContext(AppModeContext);
+}
 
 export function AppProviders({
   children,
@@ -31,6 +37,8 @@ export function AppProviders({
   }, [initialMode, setAppMode]);
 
   return (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    <AppModeContext.Provider value={initialMode}>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    </AppModeContext.Provider>
   );
 }

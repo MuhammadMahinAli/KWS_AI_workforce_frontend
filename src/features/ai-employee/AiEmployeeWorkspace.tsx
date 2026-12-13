@@ -1,17 +1,21 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { WorkspaceShell } from "@/components/layout/WorkspaceShell";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { useDemoStore } from "@/stores/demo-store";
 import { useUiStore } from "@/stores/ui-store";
+import { useAppMode } from "@/providers/AppProviders";
 import {
   KNOWLEDGE_ATTACHMENT_MAX_BYTES,
   KNOWLEDGE_FILENAME_REGEX,
 } from "@/lib/validation/schemas";
 import type { BillieTask } from "@/types/kws";
+import { ConnectedTaskCard } from "./ConnectedTaskCard";
+import { connectedRequest, displayThread, streamTurn, threadPath, type ThreadSummary, type Turn } from "./connected-chat";
 
 export type AiSection = "chat" | "voice" | "performance";
 
@@ -24,7 +28,9 @@ export function AiEmployeeWorkspace({
   initialThreadId?: string;
   openVoiceModal?: boolean;
 }) {
-  const appMode = useUiStore((s) => s.appMode);
+  const appMode = useAppMode();
+  const connected = appMode === "connected";
+  const queryClient = useQueryClient();
   const pushToast = useUiStore((s) => s.pushToast);
 
   const threads = useDemoStore((s) => s.threads);
@@ -39,7 +45,7 @@ export function AiEmployeeWorkspace({
 
   const [section, setSection] = useState<AiSection>(initialSection);
   const [selectedId, setSelectedId] = useState<string | "empty">(
-    initialThreadId ?? activeThreadId ?? "thread-discovery",
+    initialThreadId ?? (connected ? "empty" : activeThreadId ?? "thread-discovery"),
   );
   const [historyCollapsed, setHistoryCollapsed] = useState(false);
   const [contextPanelOpen, setContextPanelOpen] = useState(false);
@@ -52,6 +58,40 @@ export function AiEmployeeWorkspace({
   const [renameValue, setRenameValue] = useState("");
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [delta, setDelta] = useState("");
+  const [reviewing, setReviewing] = useState(false);
+  const currentSend = useRef<AbortController | null>(null);
+  const retry = useRef<{ id: string; input: string; key: string } | null>(null);
+  useEffect(() => () => currentSend.current?.abort(), []);
+
+  const search = searchQuery.trim().slice(0, 80);
+  const recent = useQuery({
+    queryKey: ["billie", "threads", search, showArchived], enabled: connected && section === "chat",
+    queryFn: async ({ signal }) => {
+      const response = search || showArchived
+        ? await connectedRequest<{ conversations: ThreadSummary[] }>(threadPath + "/search", "POST", { query: search, archived: showArchived }, signal)
+        : await connectedRequest<{ conversations: ThreadSummary[] }>(threadPath, "GET", undefined, signal);
+      return response.conversations.map(thread => displayThread(thread));
+    },
+  });
+  const history = useQuery({
+    queryKey: ["billie", "history", selectedId], enabled: connected && section === "chat" && selectedId !== "empty",
+    queryFn: async ({ signal }) => {
+      const response = await connectedRequest<{ data: ThreadSummary & { tasks: BillieTask[] } }>(
+        `${threadPath}/${encodeURIComponent(selectedId)}`, "GET", undefined, signal);
+      return displayThread(response.data, response.data.tasks);
+    },
+  });
+  async function refreshThread(id: string) {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["billie", "threads"] }),
+      queryClient.invalidateQueries({ queryKey: ["billie", "history", id] }),
+    ]);
+  }
+
+  function showError(title: string, error: unknown) {
+    pushToast({ title, description: error instanceof Error ? error.message : "Try again.", tone: "error" });
+  }
 
   // Attachment preview state
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -79,6 +119,7 @@ export function AiEmployeeWorkspace({
   const [autoHandoff, setAutoHandoff] = useState(true);
 
   const visibleThreads = useMemo(() => {
+    if (connected) return recent.data ?? [];
     const q = searchQuery.trim().toLowerCase();
     return threads.filter(
       (t) =>
@@ -87,20 +128,24 @@ export function AiEmployeeWorkspace({
           t.title.toLowerCase().includes(q) ||
           t.tasks.some((tk) => tk.message.toLowerCase().includes(q))),
     );
-  }, [threads, showArchived, searchQuery]);
+  }, [connected, recent.data, threads, showArchived, searchQuery]);
 
   const activeThread =
     selectedId === "empty"
       ? null
-      : (threads.find((t) => t.id === selectedId) ?? null);
+      : connected ? history.data ?? null : threads.find((t) => t.id === selectedId) ?? null;
 
   const handleSelectThread = (id: string | "empty") => {
+    if (currentSend.current || reviewing) return;
     setSection("chat");
     setSelectedId(id);
-    if (id !== "empty") setActiveThreadId(id);
+    if (connected) {
+      window.history.replaceState(null, "", id === "empty" ? "/ai-employee" : `/ai-employee/chat/${encodeURIComponent(id)}`);
+    } else if (id !== "empty") setActiveThreadId(id);
   };
 
   const handleNewChat = () => {
+    if (currentSend.current || reviewing) return;
     if (appMode === "demo") {
       const t = createThread("New conversation");
       setSelectedId("empty");
@@ -108,8 +153,9 @@ export function AiEmployeeWorkspace({
       setSection("chat");
       return;
     }
-    setSelectedId("empty");
-    setSection("chat");
+    setComposerText("");
+    setPendingAttachment(null);
+    handleSelectThread("empty");
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -182,6 +228,7 @@ export function AiEmployeeWorkspace({
 
   const handleSend = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    if (currentSend.current || activeThread?.archived || (connected && selectedId !== "empty" && !activeThread)) return;
     const text = composerText.trim();
     if (!text && !pendingAttachment) return;
 
@@ -212,74 +259,47 @@ export function AiEmployeeWorkspace({
       return;
     }
 
+    const controller = new AbortController();
+    currentSend.current = controller;
     setSending(true);
+    let threadId = activeThread?.id;
     try {
-      let threadId = activeThread?.id;
       if (!threadId) {
-        const convRes = await fetch("/api/kws/billie/conversations", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ title: msgText.slice(0, 42) }),
-        });
-        if (!convRes.ok) {
-          const err = await convRes.json().catch(() => null);
-          pushToast({
-            title: "Conversation failed",
-            description: err?.error?.message ?? "Could not create thread.",
-            tone: "error",
-          });
-          return;
-        }
-        const convData = await convRes.json();
-        threadId = convData.conversation?.id;
+        const { conversation } = await connectedRequest<{ conversation: ThreadSummary }>(
+          threadPath, "POST", { title: msgText.slice(0, 42) }, controller.signal);
+        threadId = conversation.id;
+        queryClient.setQueryData(["billie", "history", threadId], displayThread(conversation));
+        setSelectedId(threadId);
+        window.history.replaceState(null, "", `/ai-employee/chat/${encodeURIComponent(threadId)}`);
       }
-      if (!threadId) return;
-      const bodyPayload: Record<string, unknown> = {
-        key: crypto.randomUUID(),
-        message: msgText,
-      };
-      if (pendingAttachment) {
-        bodyPayload.attachment =
-          pendingAttachment.format === "csv"
-            ? {
-                filename: pendingAttachment.filename,
-                text: pendingAttachment.extractedText,
-              }
-            : {
-                filename: pendingAttachment.filename,
-                contentBase64: pendingAttachment.contentBase64,
-              };
-      }
-      const streamRes = await fetch(
-        `/api/kws/billie/conversations/${threadId}/stream`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(bodyPayload),
-        },
-      );
-      if (!streamRes.ok) {
-        const err = await streamRes.json().catch(() => null);
-        pushToast({
-          title: "Billie command error",
-          description: err?.error?.message ?? `HTTP ${streamRes.status}`,
-          tone: "error",
-        });
-        return;
-      }
+      const attachment: Turn["attachment"] = pendingAttachment?.format === "csv"
+        ? { filename: pendingAttachment.filename, text: pendingAttachment.extractedText }
+        : pendingAttachment?.contentBase64
+          ? { filename: pendingAttachment.filename, contentBase64: pendingAttachment.contentBase64 }
+          : undefined;
+      const input = JSON.stringify({ message: msgText, attachment });
+      const prior = retry.current;
+      const key = prior?.id === threadId && prior.input === input ? prior.key : crypto.randomUUID();
+      retry.current = { id: threadId, input, key };
+      const task = await streamTurn(threadId, { key, message: msgText, attachment },
+        text => setDelta(current => current + text), controller.signal);
+      queryClient.setQueryData<ReturnType<typeof displayThread>>(["billie", "history", threadId], current => current && ({
+        ...current, tasks: [...current.tasks.filter(item => item.id !== task.id), task].sort((a, b) => a.sequence - b.sequence),
+      }));
+      retry.current = null;
       setComposerText("");
       setPendingAttachment(null);
-      pushToast({
-        title: "Sent to Billie",
-        description: "Response streamed from connected KWS backend.",
-        tone: "success",
-      });
+    } catch (error) {
+      if (!controller.signal.aborted) showError("Billie command error", error);
     } finally {
+      setDelta("");
+      if (threadId) await refreshThread(threadId);
+      currentSend.current = null;
       setSending(false);
     }
   };
 
-  const handleTaskDecision = (
+  const handleTaskDecision = async (
     task: BillieTask,
     decision: "approve" | "reject",
   ) => {
@@ -297,8 +317,39 @@ export function AiEmployeeWorkspace({
             : "No changes were saved.",
         tone: decision === "approve" ? "success" : "info",
       });
+      return;
+    }
+    if (reviewing || sending || activeThread?.archived || !["propose_memory", "propose_knowledge"].includes(task.card.tool)) return;
+    setReviewing(true);
+    try {
+      await connectedRequest<{ task: BillieTask }>(`/api/kws/billie/tasks/${encodeURIComponent(task.id)}/decision`, "POST", { decision });
+    } catch (error) {
+      showError("Review could not be saved", error);
+    } finally {
+      await refreshThread(task.conversationId);
+      setReviewing(false);
     }
   };
+
+  async function updateThread(id: string, change: { title?: string; archived?: boolean } | "delete") {
+    if (!connected) {
+      if (change === "delete") deleteThread(id);
+      else if (change.title) renameThread(id, change.title);
+      else if (change.archived !== undefined) archiveThread(id, change.archived);
+      return true;
+    }
+    if (sending || reviewing) return false;
+    try {
+      await connectedRequest(`${threadPath}/${encodeURIComponent(id)}`, change === "delete" ? "DELETE" : "PATCH",
+        change === "delete" ? undefined : change);
+      if (change === "delete" && selectedId === id) handleSelectThread("empty");
+      await refreshThread(id);
+      return true;
+    } catch (error) {
+      showError("Conversation could not be updated", error);
+      return false;
+    }
+  }
 
   const handleStartVoiceTest = async () => {
     setVoiceRunning(true);
@@ -354,7 +405,7 @@ export function AiEmployeeWorkspace({
               Billie
             </h1>
             <p className="font-body text-label-sm text-muted-text">
-              AI Consultant • Available
+              {connected ? "AI Consultant" : "AI Consultant • Available"}
             </p>
           </div>
         </div>
@@ -385,7 +436,10 @@ export function AiEmployeeWorkspace({
     Yesterday: visibleThreads.filter(
       (t) => !t.pinned && t.groupLabel === "Yesterday",
     ),
+    Earlier: visibleThreads.filter((t) => !t.pinned && t.groupLabel === "Earlier"),
   };
+  const composerDisabled = sending || Boolean(activeThread?.archived) ||
+    (connected && selectedId !== "empty" && !activeThread);
 
   return (
     <WorkspaceShell
@@ -445,21 +499,21 @@ export function AiEmployeeWorkspace({
           >
             <MaterialIcon name="insights" className="text-[16px]" />
             <span>Performance</span>
-            <span className="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">
+            {!connected ? <span className="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">
               3
-            </span>
+            </span> : null}
           </button>
         </nav>
 
         <div className="flex items-center gap-gutter-sm">
-          <button
+          {!connected ? <button
             type="button"
             onClick={() => setContextPanelOpen(true)}
             className="inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-button bg-surface-card border border-border text-primary-text hover:border-primary font-label text-label-md"
           >
             <span className="w-2 h-2 rounded-full bg-success" aria-hidden="true" />
             <span>Active Tasks (2)</span>
-          </button>
+          </button> : null}
           <button
             type="button"
             onClick={() => setVoiceModalOpen(true)}
@@ -518,7 +572,8 @@ export function AiEmployeeWorkspace({
                 </div>
 
                 <div className="flex flex-col gap-gutter-md pt-1">
-                  {(["Pinned", "Today", "Yesterday"] as const).map((group) => {
+                  {connected && recent.isError ? <p role="alert" className="font-body text-body-sm text-muted-text">{recent.error.message}</p> : null}
+                  {(["Pinned", "Today", "Yesterday", "Earlier"] as const).map((group) => {
                     const list = groupedThreads[group];
                     if (list.length === 0) return null;
                     return (
@@ -532,10 +587,9 @@ export function AiEmployeeWorkspace({
                             <div key={t.id} className="group flex items-center gap-1">
                               {renamingId === t.id ? (
                                 <form
-                                  onSubmit={(e) => {
+                                  onSubmit={async (e) => {
                                     e.preventDefault();
-                                    renameThread(t.id, renameValue || t.title);
-                                    setRenamingId(null);
+                                    if (await updateThread(t.id, { title: renameValue.trim() || t.title })) setRenamingId(null);
                                   }}
                                   className="flex-1 flex gap-1"
                                 >
@@ -656,7 +710,7 @@ export function AiEmployeeWorkspace({
                     <h1 className="font-headline text-title-lg text-primary-text">
                       Billie
                     </h1>
-                    <StatusBadge label="Available" tone="success" size="sm" />
+                    {!connected ? <StatusBadge label="Available" tone="success" size="sm" /> : null}
                   </div>
                   <p className="font-body text-body-sm text-muted-text">
                     AI Business Solution Consultant • English &amp; Bahasa Melayu
@@ -665,16 +719,16 @@ export function AiEmployeeWorkspace({
               </div>
 
               <div className="flex items-center gap-gutter-sm">
-                <StatusBadge
+                {!connected ? <StatusBadge
                   label="KL Aesthetic Campaign Running"
                   tone="primary"
                   size="sm"
-                />
+                /> : null}
                 {activeThread ? (
                   <button
                     type="button"
                     onClick={() =>
-                      archiveThread(activeThread.id, !activeThread.archived)
+                      updateThread(activeThread.id, { archived: !activeThread.archived })
                     }
                     aria-label={
                       activeThread.archived ? "Restore chat" : "Archive chat"
@@ -684,19 +738,23 @@ export function AiEmployeeWorkspace({
                     <MaterialIcon name="archive" className="text-[18px]" />
                   </button>
                 ) : null}
-                <button
+                {!connected ? <button
                   type="button"
                   onClick={() => setContextPanelOpen((v) => !v)}
                   aria-label="Toggle task and prospect context"
                   className="w-9 h-9 rounded-button border border-border bg-surface-subtle text-muted-text hover:text-primary-text flex items-center justify-center"
                 >
                   <MaterialIcon name="dock_to_left" className="text-[18px]" />
-                </button>
+                </button> : null}
               </div>
             </div>
 
             {/* Thread Empty State vs Active Thread Tasks */}
-            {!activeThread || activeThread.tasks.length === 0 ? (
+            {connected && selectedId !== "empty" && !activeThread ? (
+              <p role={history.isError ? "alert" : "status"} className="font-body text-body-md text-primary-text">
+                {history.error?.message ?? "Loading conversation…"}
+              </p>
+            ) : !activeThread || activeThread.tasks.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center py-8 gap-gutter-lg text-center">
                 <img
                   src="/images/billie-avatar.svg"
@@ -714,7 +772,10 @@ export function AiEmployeeWorkspace({
                   </p>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-sm max-w-2xl w-full">
-                  {[
+                  {(connected ? [
+                    { icon: "psychology_alt", label: "Teach Billie", command: "Teach Billie ", thread: "" },
+                    { icon: "chat", label: "Save a preference", command: "Remember ", thread: "" },
+                  ] : [
                     {
                       icon: "travel_explore",
                       label: "Find new businesses.",
@@ -745,11 +806,11 @@ export function AiEmployeeWorkspace({
                       label: "Analyze today's calls.",
                       thread: "thread-call-analysis",
                     },
-                  ].map((item) => (
+                  ]).map((item) => (
                     <button
                       key={item.label}
                       type="button"
-                      onClick={() => handleSelectThread(item.thread)}
+                      onClick={() => "command" in item ? setComposerText(String(item.command)) : handleSelectThread(item.thread)}
                       className="p-gutter-md rounded-card bg-surface-card border border-border hover:border-primary text-left shadow-sm flex items-center gap-gutter-sm transition-colors duration-state-change"
                     >
                       <MaterialIcon
@@ -786,8 +847,11 @@ export function AiEmployeeWorkspace({
                           {task.reply}
                         </p>
 
+                        {connected ? (
+                          <ConnectedTaskCard task={task} disabled={sending || reviewing || activeThread.archived} onDecision={handleTaskDecision} />
+                        ) : null}
                         {/* Structured Card: Discover Businesses */}
-                        {task.card.tool === "discover_businesses" ? (
+                        {!connected && task.card.tool === "discover_businesses" ? (
                           <>
                             <article className="bg-surface-card border border-border rounded-card-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
                               <div className="flex flex-wrap items-center justify-between gap-gutter-sm pb-2 border-b border-border">
@@ -958,7 +1022,7 @@ export function AiEmployeeWorkspace({
                         ) : null}
 
                         {/* Structured Card: Campaign Strategy / Authorization */}
-                        {task.card.tool === "prepare_strategy" ? (
+                        {!connected && task.card.tool === "prepare_strategy" ? (
                           <>
                             <article className="bg-surface-card border border-border rounded-card-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
                               <div className="flex items-center justify-between gap-2">
@@ -1065,7 +1129,7 @@ export function AiEmployeeWorkspace({
                         ) : null}
 
                         {/* Structured Card: Proposed Memory Update */}
-                        {task.card.tool === "propose_memory" ? (
+                        {!connected && task.card.tool === "propose_memory" ? (
                           <article className="bg-surface-card border border-border rounded-card-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
                             <div className="flex items-center justify-between gap-2">
                               <h2 className="font-headline text-title-md text-primary-text">
@@ -1126,7 +1190,7 @@ export function AiEmployeeWorkspace({
                         ) : null}
 
                         {/* Structured Card: Proposed Knowledge Document (TXT/DOCX/PDF) */}
-                        {task.card.tool === "propose_knowledge" ? (
+                        {!connected && task.card.tool === "propose_knowledge" ? (
                           <article className="bg-surface-card border border-border rounded-card-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
                             <div className="flex items-center justify-between gap-2">
                               <h2 className="font-headline text-title-md text-primary-text">
@@ -1169,7 +1233,7 @@ export function AiEmployeeWorkspace({
                         ) : null}
 
                         {/* Structured Card: Call Analysis */}
-                        {task.card.tool === "analyze_call" ? (
+                        {!connected && task.card.tool === "analyze_call" ? (
                           <article className="bg-surface-card border border-border rounded-card-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
                             <div className="flex items-center justify-between">
                               <h2 className="font-headline text-title-md text-primary-text">
@@ -1208,6 +1272,8 @@ export function AiEmployeeWorkspace({
               </div>
             )}
 
+            {delta ? <p role="status" className="whitespace-pre-wrap break-words font-body text-body-md text-primary-text">{delta}</p> : null}
+
             {/* Desktop Rich Message Composer */}
             <form
               onSubmit={handleSend}
@@ -1221,6 +1287,7 @@ export function AiEmployeeWorkspace({
                   </span>
                   <button
                     type="button"
+                    disabled={composerDisabled}
                     onClick={() => setPendingAttachment(null)}
                     className="text-muted-text hover:text-error"
                   >
@@ -1230,6 +1297,7 @@ export function AiEmployeeWorkspace({
               ) : null}
               <textarea
                 rows={2}
+                disabled={composerDisabled}
                 value={composerText}
                 onChange={(e) => setComposerText(e.target.value)}
                 onKeyDown={(e) => {
@@ -1252,6 +1320,7 @@ export function AiEmployeeWorkspace({
                   />
                   <button
                     type="button"
+                    disabled={composerDisabled}
                     onClick={() => fileInputRef.current?.click()}
                     aria-label="Attach file"
                     className="inline-flex items-center gap-1 px-2.5 min-h-[36px] rounded-button bg-surface-subtle border border-border text-muted-text hover:text-primary-text font-label text-label-sm"
@@ -1262,7 +1331,7 @@ export function AiEmployeeWorkspace({
                     />
                     <span>File</span>
                   </button>
-                  <button
+                  {!connected ? <button
                     type="button"
                     onClick={() =>
                       setComposerText("Research https://luminaclinic.my")
@@ -1275,7 +1344,7 @@ export function AiEmployeeWorkspace({
                       className="text-[16px] text-primary"
                     />
                     <span>URL</span>
-                  </button>
+                  </button> : null}
                   <button
                     type="button"
                     onClick={() => setVoiceModalOpen(true)}
@@ -1288,7 +1357,7 @@ export function AiEmployeeWorkspace({
                 </div>
                 <button
                   type="submit"
-                  disabled={sending}
+                  disabled={composerDisabled}
                   className="inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-button bg-primary text-on-primary font-label text-label-md hover:bg-deep-blue disabled:opacity-60"
                 >
                   <span>{sending ? "Sending..." : "Send"}</span>
@@ -1299,7 +1368,7 @@ export function AiEmployeeWorkspace({
           </section>
 
           {/* Optional Contextual / Active Tasks Panel */}
-          {contextPanelOpen ? (
+          {!connected && contextPanelOpen ? (
             <aside
               aria-label="Active tasks and context"
               className="hidden lg:flex w-[300px] shrink-0 bg-surface-card border-l border-border p-gutter-md flex-col gap-gutter-md"
@@ -1469,7 +1538,9 @@ export function AiEmployeeWorkspace({
               Back to Chat
             </button>
           </div>
-          <article className="bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          {connected ? (
+            <p className="font-body text-body-md text-muted-text">Connected performance and lesson reviews are unavailable on this screen.</p>
+          ) : <article className="bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
             <h2 className="font-headline text-headline-md text-primary-text">
               Suggested Improvements from Recent Calls (3)
             </h2>
@@ -1501,7 +1572,7 @@ export function AiEmployeeWorkspace({
                 </button>
               </div>
             </div>
-          </article>
+          </article>}
         </main>
       ) : null}
 
@@ -1509,10 +1580,17 @@ export function AiEmployeeWorkspace({
       {section === "chat" ? (
         <form
           onSubmit={handleSend}
-          className="lg:hidden fixed bottom-[72px] inset-x-0 bg-surface-card/95 backdrop-blur-md border-t border-border px-gutter-md py-2.5 flex items-center gap-2 z-30"
+          className="lg:hidden fixed bottom-[72px] inset-x-0 bg-surface-card/95 backdrop-blur-md border-t border-border px-gutter-md py-2.5 flex flex-wrap items-center gap-2 z-30"
         >
+          {connected && pendingAttachment ? (
+            <div className="w-full flex items-center justify-between gap-2 font-body text-body-sm text-primary-text">
+              <span className="truncate">Attached: {pendingAttachment.filename}</span>
+              <button type="button" disabled={composerDisabled} onClick={() => setPendingAttachment(null)}>Remove</button>
+            </div>
+          ) : null}
           <button
             type="button"
+            disabled={composerDisabled}
             onClick={() => fileInputRef.current?.click()}
             aria-label="Attach file or URL"
             className="w-10 h-10 rounded-button bg-surface-subtle border border-border flex items-center justify-center text-muted-text shrink-0"
@@ -1521,6 +1599,7 @@ export function AiEmployeeWorkspace({
           </button>
           <input
             type="text"
+            disabled={composerDisabled}
             value={composerText}
             onChange={(e) => setComposerText(e.target.value)}
             placeholder="Ask Billie..."
@@ -1536,6 +1615,7 @@ export function AiEmployeeWorkspace({
           </button>
           <button
             type="submit"
+            disabled={composerDisabled}
             aria-label="Send message"
             className="w-10 h-10 rounded-button bg-primary text-on-primary flex items-center justify-center shrink-0"
           >
@@ -1562,7 +1642,7 @@ export function AiEmployeeWorkspace({
               </button>
             </div>
             <div className="flex flex-col gap-1.5">
-              {threads.map((t) => (
+              {(connected ? visibleThreads : threads).map((t) => (
                 <button
                   key={t.id}
                   type="button"
@@ -1707,10 +1787,11 @@ export function AiEmployeeWorkspace({
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  deleteThread(deleteConfirmId);
-                  setDeleteConfirmId(null);
-                  setSelectedId("empty");
+                onClick={async () => {
+                  if (await updateThread(deleteConfirmId, "delete")) {
+                    setDeleteConfirmId(null);
+                    if (!connected) setSelectedId("empty");
+                  }
                 }}
                 className="px-4 min-h-[40px] rounded-button bg-error text-on-error font-label text-label-md"
               >

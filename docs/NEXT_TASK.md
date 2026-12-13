@@ -1,6 +1,6 @@
 # Next Task
 
-1. Verify connected mode end-to-end against a live staging instance of `KWS_AI_workforce_backend` (`codex/billie-knowledge-pdf` or merged `master`) with a disposable MongoDB replica set, `KWS_BACKEND_OWNER_TOKEN`, `KWS_SESSION_SECRET`, and `KWS_FOUNDER_PASSCODE`.
-2. Wire connected-mode `GET /api/kws/leads` filter query parameters once backend PR for tenant-scoped prospect filters (described in backend `docs/NEXT_TASK.md`) is implemented.
-3. Add live WebSocket voice audio playback/microphone test against a verified `gemini-fish` sandbox environment once owner-approved.
-4. Configure production deployment environment variables, HTTPS origin headers, and staging visual smoke checks.
+1. Connect the Prospects list to tenant-scoped search and eligibility filters. Implement and verify the backend `GET /v1/leads` filters first, refresh the pinned SDK, then exercise the browser list with synthetic research, opted-in and suppressed records.
+2. Implement the connected discovery, CSV and strategy task reviews with the exact backend evidence and explicit owner decisions. Verify replay, revocation, stale proposals and action center links.
+3. Repeat the connected Billie journey in approved staging. Check same-origin HTTPS, the organization session, provider mode and the deployed OpenAPI revision.
+4. Exercise WebSocket microphone and playback in the mock voice sandbox before authorized provider testing.
