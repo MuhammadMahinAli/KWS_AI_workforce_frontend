@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge &amp; Memory — AI Employee — KWS Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1767E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#002C6F',
+        'primary-soft': '#EEF0FF',
+        'deep-blue': '#1046B5',
+        'on-deep-blue': '#FFFFFF',
+        'background': '#EDF4FF',
+        'on-background': '#101828',
+        'surface': '#EDF4FF',
+        'on-surface': '#101828',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#101828',
+        'surface-subtle': '#F5F9FF',
+        'surface-glass': '#F7FAFF',
+        'primary-text': '#101828',
+        'secondary-text': '#667085',
+        'muted-text': '#555F73',
+        'border': '#DCE6F4',
+        'border-strong': '#BDC7DE',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#005320',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'button': '12px',
+        'button-lg': '16px',
+        'card': '20px',
+        'card-lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Permanent Compact Left Sidebar (Shell Parity) -->
+    <aside class="w-[240px] min-h-[1024px] shrink-0 bg-surface-card border-r border-border flex flex-col justify-between p-gutter-md sticky top-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../today-desktop/TodayDesktop.html" class="flex items-center gap-gutter-sm px-2 py-1.5 rounded-button focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="w-9 h-9 rounded-button bg-gradient-to-br from-primary to-deep-blue flex items-center justify-center text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">graphic_eq</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-primary-text leading-tight" data-design-text-token="title-md">KWS Flow</span>
+            <span class="font-body text-label-sm text-muted-text" data-design-text-token="label-sm">AI Sales Workspace</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="../today-desktop/TodayDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wb_sunny</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Today</span>
+          </a>
+          <a href="../prospects-desktop/ProspectsDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Prospects</span>
+          </a>
+          <a href="../calls-desktop/CallsDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Calls</span>
+          </a>
+          <a href="../ai-employee-desktop/AiEmployeeDesktop.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button bg-primary-soft text-primary font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smart_toy</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Employee</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-1 pt-gutter-md border-t border-border">
+        <a href="../settings-desktop/SettingsDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Settings &amp; Integrations</span>
+        </a>
+        <a href="#help" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help_outline</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Help &amp; Support</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar (Shell Parity) -->
+      <header class="h-16 bg-surface-glass/85 backdrop-blur-md border-b border-border px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">KWS Flow</span>
+          <span class="material-symbols-outlined text-[16px] text-muted-text" aria-hidden="true">chevron_right</span>
+          <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="font-body text-body-sm text-muted-text hover:text-primary" data-design-text-token="body-sm">AI Employee</a>
+          <span class="material-symbols-outlined text-[16px] text-muted-text" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-lg text-primary-text" data-design-text-token="label-lg">Knowledge &amp; Memory</span>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft text-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            Demonstration Mode
+          </span>
+
+          <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="inline-flex items-center gap-gutter-sm px-3.5 min-h-[40px] rounded-button bg-surface-card border border-border text-muted-text hover:border-primary hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Ask Billie...</span>
+          </a>
+
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-button bg-surface-card border border-border text-muted-text hover:text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums" aria-hidden="true">3</span>
+          </button>
+
+          <button type="button" class="flex items-center gap-gutter-sm pl-1 pr-2 py-1 rounded-full hover:bg-surface-card transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB02v4U65QoedKDxjIQia_M5ShIwq7VjMgtK97N4-Bx1dYwd8Vq-urSLnA7PdXq8J9Q7IVMbQL6aq8ZxwTyy2i9gT_karn9A-ZeD73JS2Blix2OwuJUYO3y0nrwv26ry2OPFV_Z0pRhJ3QzzdE7onywzJ5e06a4I41J-gzRTbmY7tnANnShEOckTZYIp2-Wtt42uan9Hp4TygjEeZIXuslkPkhwX33ogBZhv3JJf5ikYBxDIsc" alt="Mahin" class="w-8 h-8 rounded-full object-cover border border-border">
+            <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Mahin</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Secondary AI Employee Sub-Navigation -->
+      <div class="bg-surface-card/70 border-b border-border px-gutter-xl py-2.5 flex items-center justify-between gap-gutter-md">
+        <nav aria-label="AI Employee sections" class="flex items-center gap-1 bg-surface-subtle p-1 rounded-card border border-border">
+          <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="px-4 py-1.5 rounded-button text-muted-text hover:text-primary-text font-label text-label-md inline-flex items-center gap-1.5" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+            <span>Chat</span>
+          </a>
+          <a href="../knowledge-memory-desktop/KnowledgeMemoryDesktop.html" aria-current="page" class="px-4 py-1.5 rounded-button bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-1.5" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">psychology</span>
+            <span>Knowledge &amp; Memory</span>
+          </a>
+          <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="px-4 py-1.5 rounded-button text-muted-text hover:text-primary-text font-label text-label-md inline-flex items-center gap-1.5" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">record_voice_over</span>
+            <span>Voice &amp; Behaviour</span>
+          </a>
+          <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="px-4 py-1.5 rounded-button text-muted-text hover:text-primary-text font-label text-label-md inline-flex items-center gap-1.5" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">insights</span>
+            <span>Performance</span>
+          </a>
+        </nav>
+
+        <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="inline-flex items-center gap-1.5 px-4 min-h-[36px] rounded-button bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+          <span>Teach Billie in Chat</span>
+        </a>
+      </div>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Header & Search -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-primary-text" data-design-text-token="headline-lg">Knowledge &amp; Long-Term Memory</h1>
+            <p class="font-body text-body-md text-muted-text" data-design-text-token="body-md">Inspect, edit, and approve everything Billie remembers. Prospect-specific memory is isolated from general KWS knowledge.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <div class="relative flex items-center w-72">
+              <span class="material-symbols-outlined text-[18px] text-muted-text absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Search memory entries..." class="w-full min-h-[40px] pl-9 pr-3 rounded-button bg-surface-card border border-border text-body-sm text-primary-text placeholder:text-muted-text focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <button type="button" class="px-4 min-h-[40px] rounded-button bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Add Memory</button>
+          </div>
+        </section>
+
+        <!-- Two-Column Memory Categories + Entries -->
+        <div class="grid grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left: 7 Memory Categories -->
+          <aside class="col-span-4 bg-surface-card border border-border rounded-card-lg p-gutter-md shadow-sm flex flex-col gap-1">
+            <button type="button" onclick="selectMemCat(&#39;products&#39;, this)" class="mem-cat-btn text-left px-3 py-2.5 rounded-button bg-primary-soft text-primary font-label text-label-md flex items-center justify-between" data-design-text-token="label-md">
+              <span>Products &amp; Pricing</span>
+              <span class="tabular-nums">6</span>
+            </button>
+            <button type="button" onclick="selectMemCat(&#39;company&#39;, this)" class="mem-cat-btn text-left px-3 py-2.5 rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body text-body-md flex items-center justify-between" data-design-text-token="body-md">
+              <span>Company Knowledge</span>
+              <span class="tabular-nums">4</span>
+            </button>
+            <button type="button" onclick="selectMemCat(&#39;founder&#39;, this)" class="mem-cat-btn text-left px-3 py-2.5 rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body text-body-md flex items-center justify-between" data-design-text-token="body-md">
+              <span>Founder Preferences</span>
+              <span class="tabular-nums">5</span>
+            </button>
+            <button type="button" onclick="selectMemCat(&#39;sales&#39;, this)" class="mem-cat-btn text-left px-3 py-2.5 rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body text-body-md flex items-center justify-between" data-design-text-token="body-md">
+              <span>Sales Knowledge</span>
+              <span class="tabular-nums">9</span>
+            </button>
+            <button type="button" onclick="selectMemCat(&#39;problems&#39;, this)" class="mem-cat-btn text-left px-3 py-2.5 rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body text-body-md flex items-center justify-between" data-design-text-token="body-md">
+              <span>Business Problem Library</span>
+              <span class="tabular-nums">18</span>
+            </button>
+            <button type="button" onclick="selectMemCat(&#39;prospects&#39;, this)" class="mem-cat-btn text-left px-3 py-2.5 rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body text-body-md flex items-center justify-between" data-design-text-token="body-md">
+              <span>Prospect Memory (Isolated)</span>
+              <span class="tabular-nums">12</span>
+            </button>
+            <button type="button" onclick="selectMemCat(&#39;rules&#39;, this)" class="mem-cat-btn text-left px-3 py-2.5 rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body text-body-md flex items-center justify-between" data-design-text-token="body-md">
+              <span>Rules &amp; Permissions</span>
+              <span class="tabular-nums">7</span>
+            </button>
+          </aside>
+
+          <!-- Right: Memory Entries -->
+          <section class="col-span-8 flex flex-col gap-gutter-md">
+            <!-- Products & Pricing -->
+            <div id="mem-products" class="mem-panel flex flex-col gap-gutter-md">
+              <article class="bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">KWS AI Receptionist — Bilingual Support &amp; Staff Positioning</h2>
+                    <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Source: Mahin (Chat) • Updated Dec 12, 2026 • Scope: Global</p>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Approved</span>
+                </div>
+                <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Responds to clinic WhatsApp and voice inquiries in English or Bahasa Melayu within 5 seconds, books directly into the clinic calendar, and assists existing front-desk staff rather than replacing them.</p>
+                <div class="flex items-center justify-end gap-gutter-sm pt-2 border-t border-border">
+                  <button type="button" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Edit</button>
+                  <button type="button" class="font-label text-label-md text-muted-text hover:text-primary-text" data-design-text-token="label-md">History</button>
+                  <button type="button" class="font-label text-label-md text-muted-text hover:text-warning" data-design-text-token="label-md">Disable</button>
+                  <button type="button" class="font-label text-label-md text-muted-text hover:text-error" data-design-text-token="label-md">Delete</button>
+                </div>
+              </article>
+
+              <article class="bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">KWS Automated Reminder &amp; Rescheduling Workflow</h2>
+                    <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Source: KWS Pricing Sheet.pdf • Updated Dec 08, 2026 • Scope: Global</p>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Approved</span>
+                </div>
+                <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Sends automated 24-hour appointment reminders via WhatsApp and offers instant self-rescheduling slots to reduce clinic no-shows.</p>
+                <div class="flex items-center justify-end gap-gutter-sm pt-2 border-t border-border">
+                  <button type="button" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Edit</button>
+                  <button type="button" class="font-label text-label-md text-muted-text hover:text-primary-text" data-design-text-token="label-md">History</button>
+                  <button type="button" class="font-label text-label-md text-muted-text hover:text-warning" data-design-text-token="label-md">Disable</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Business Problem Library -->
+            <div id="mem-problems" hidden class="mem-panel flex flex-col gap-gutter-md">
+              <article class="bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Aesthetic &amp; Dental Clinics: Missed after-hours inquiries</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Approved</span>
+                </div>
+                <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Mapped Solution: KWS AI Receptionist (EN/BM) • Only recommend if confirmed in discovery.</p>
+              </article>
+            </div>
+
+            <!-- Prospect Memory (Isolated) -->
+            <div id="mem-prospects" hidden class="mem-panel flex flex-col gap-gutter-md">
+              <div class="p-gutter-md rounded-card bg-primary-soft/60 border border-primary/30 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">lock</span>
+                <p class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">Prospect Memory is strictly scoped to each individual business and never leaks into general KWS knowledge.</p>
+              </div>
+              <article class="bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Lumina Aesthetic Clinic — Prefers Bahasa Melayu follow-up</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Prospect-specific</span>
+                </div>
+                <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Source: Call on Dec 12, 2026 • Dr. Aina requested Thursday 2:30 PM demo slot.</p>
+              </article>
+            </div>
+
+            <!-- Fallback generic panels for other categories -->
+            <div id="mem-company" hidden class="mem-panel bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm">
+              <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">KWS Technology Overview</h2>
+              <p class="font-body text-body-md text-muted-text mt-1" data-design-text-token="body-md">Malaysian AI Workforce provider serving SMEs in Kuala Lumpur, Petaling Jaya, Penang, and Johor Bahru.</p>
+            </div>
+            <div id="mem-founder" hidden class="mem-panel bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm">
+              <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Mahin&#39;s Operating Preferences</h2>
+              <p class="font-body text-body-md text-muted-text mt-1" data-design-text-token="body-md">Always keep outbound calls consultative, calm, and concise. Never push pricing before confirming a real workflow bottleneck.</p>
+            </div>
+            <div id="mem-sales" hidden class="mem-panel bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm">
+              <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Consultative Discovery Framework</h2>
+              <p class="font-body text-body-md text-muted-text mt-1" data-design-text-token="body-md">Validate observed website/review findings with open-ended questions before proposing a demonstration.</p>
+            </div>
+            <div id="mem-rules" hidden class="mem-panel bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm">
+              <h2 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Mandatory Rules &amp; Permissions</h2>
+              <p class="font-body text-body-md text-muted-text mt-1" data-design-text-token="body-md">Disclose AI identity at call start. Never call Do-Not-Contact numbers. Require founder approval before starting outbound campaigns or saving new memory.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function selectMemCat(cat, btn) {
+      document.querySelectorAll('.mem-panel').forEach(p => { p.hidden = p.id !== 'mem-' + cat; });
+      document.querySelectorAll('.mem-cat-btn').forEach(b => {
+        b.className = 'mem-cat-btn text-left px-3 py-2.5 rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body text-body-md flex items-center justify-between';
+      });
+      btn.className = 'mem-cat-btn text-left px-3 py-2.5 rounded-button bg-primary-soft text-primary font-label text-label-md flex items-center justify-between';
+    }
+  </script>
+
+
+</body></html>

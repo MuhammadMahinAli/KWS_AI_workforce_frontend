@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Billie AI Business Solution Consultant">
+  <defs>
+    <linearGradient id="billieBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1767E5" />
+      <stop offset="100%" stop-color="#1046B5" />
+    </linearGradient>
+    <linearGradient id="billieGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#D9E2FF" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="64" fill="url(#billieBg)" />
+  <circle cx="64" cy="64" r="56" fill="none" stroke="#D9E2FF" stroke-opacity="0.35" stroke-width="2" />
+  <!-- Stylized AI consultant portrait silhouette + voice wave crest -->
+  <circle cx="64" cy="48" r="19" fill="url(#billieGlow)" />
+  <path d="M32 106c2-18 15-28 32-28s30 10 32 28" fill="url(#billieGlow)" />
+  <rect x="48" y="42" width="4" height="10" rx="2" fill="#1767E5" />
+  <rect x="62" y="38" width="4" height="18" rx="2" fill="#1767E5" />
+  <rect x="76" y="42" width="4" height="10" rx="2" fill="#1767E5" />
+</svg>

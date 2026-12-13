@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Campaign Command Center — KWS Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1767E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#002C6F',
+        'primary-soft': '#EEF0FF',
+        'deep-blue': '#1046B5',
+        'on-deep-blue': '#FFFFFF',
+        'background': '#EDF4FF',
+        'on-background': '#101828',
+        'surface': '#EDF4FF',
+        'on-surface': '#101828',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#101828',
+        'surface-subtle': '#F5F9FF',
+        'surface-glass': '#F7FAFF',
+        'primary-text': '#101828',
+        'secondary-text': '#667085',
+        'muted-text': '#555F73',
+        'border': '#DCE6F4',
+        'border-strong': '#BDC7DE',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#005320',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'button': '12px',
+        'button-lg': '16px',
+        'card': '20px',
+        'card-lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Permanent Compact Left Sidebar (Shell Parity) -->
+    <aside class="w-[240px] min-h-[1024px] shrink-0 bg-surface-card border-r border-border flex flex-col justify-between p-gutter-md sticky top-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../today-desktop/TodayDesktop.html" class="flex items-center gap-gutter-sm px-2 py-1.5 rounded-button focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="w-9 h-9 rounded-button bg-gradient-to-br from-primary to-deep-blue flex items-center justify-center text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">graphic_eq</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-primary-text leading-tight" data-design-text-token="title-md">KWS Flow</span>
+            <span class="font-body text-label-sm text-muted-text" data-design-text-token="label-sm">AI Sales Workspace</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="../today-desktop/TodayDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wb_sunny</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Today</span>
+          </a>
+          <a href="../prospects-desktop/ProspectsDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Prospects</span>
+          </a>
+          <a href="../calls-desktop/CallsDesktop.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button bg-primary-soft text-primary font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">call</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Calls</span>
+          </a>
+          <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Employee</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-1 pt-gutter-md border-t border-border">
+        <a href="../settings-desktop/SettingsDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Settings &amp; Integrations</span>
+        </a>
+        <a href="#help" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help_outline</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Help &amp; Support</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface-glass/85 backdrop-blur-md border-b border-border px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../calls-desktop/CallsDesktop.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-button bg-surface-card border border-border text-primary-text hover:border-primary font-label text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Campaigns</span>
+          </a>
+          <span class="font-label text-label-lg text-primary-text" data-design-text-token="label-lg">KL &amp; PJ Aesthetic Clinics Outreach</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Running • Pilot (5/5)</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft text-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            Demonstration Mode
+          </span>
+          <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="inline-flex items-center gap-gutter-sm px-3.5 min-h-[40px] rounded-button bg-gradient-to-r from-primary to-deep-blue text-on-primary font-label text-label-md shadow-sm" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span>Chat with Billie</span>
+          </a>
+          <button type="button" class="flex items-center gap-gutter-sm pl-1 pr-2 py-1 rounded-full hover:bg-surface-card">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB02v4U65QoedKDxjIQia_M5ShIwq7VjMgtK97N4-Bx1dYwd8Vq-urSLnA7PdXq8J9Q7IVMbQL6aq8ZxwTyy2i9gT_karn9A-ZeD73JS2Blix2OwuJUYO3y0nrwv26ry2OPFV_Z0pRhJ3QzzdE7onywzJ5e06a4I41J-gzRTbmY7tnANnShEOckTZYIp2-Wtt42uan9Hp4TygjEeZIXuslkPkhwX33ogBZhv3JJf5ikYBxDIsc" alt="Mahin" class="w-8 h-8 rounded-full object-cover border border-border">
+            <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Mahin</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Command Header & Progress -->
+        <section class="bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-lg text-primary-text" data-design-text-token="headline-lg">Live Campaign Command Center</h1>
+              <p class="font-body text-body-md text-muted-text" data-design-text-token="body-md">Current activity: Billie completed 5 authorized pilot calls • 17 eligible clinics awaiting expansion approval.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="px-4 min-h-[40px] rounded-button bg-surface-subtle border border-border font-label text-label-md text-primary-text" data-design-text-token="label-md">Pause</button>
+              <button type="button" class="px-4 min-h-[40px] rounded-button bg-error-container text-on-error-container font-label text-label-md" data-design-text-token="label-md">Stop</button>
+              <button type="button" class="px-4 min-h-[40px] rounded-button bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Authorize Remaining 17</button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex justify-between font-body text-body-sm text-muted-text tabular-nums">
+              <span data-design-text-token="body-sm">5 / 22 eligible prospects called (Pilot Batch Complete)</span>
+              <span data-design-text-token="body-sm">23%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+              <div class="h-full w-1/4 bg-primary rounded-full"></div>
+            </div>
+          </div>
+
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-5 gap-gutter-sm pt-2">
+            <div class="p-3 rounded-card bg-surface-subtle border border-border">
+              <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Connected</span>
+              <p class="font-headline text-headline-md text-primary-text tabular-nums" data-design-text-token="headline-md">4 / 5</p>
+            </div>
+            <div class="p-3 rounded-card bg-surface-subtle border border-border">
+              <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Interested</span>
+              <p class="font-headline text-headline-md text-primary-text tabular-nums" data-design-text-token="headline-md">3</p>
+            </div>
+            <div class="p-3 rounded-card bg-surface-subtle border border-border">
+              <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Demos Confirmed</span>
+              <p class="font-headline text-headline-md text-on-success-container tabular-nums" data-design-text-token="headline-md">1 (2 req)</p>
+            </div>
+            <div class="p-3 rounded-card bg-surface-subtle border border-border">
+              <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Follow-ups</span>
+              <p class="font-headline text-headline-md text-on-warning-container tabular-nums" data-design-text-token="headline-md">2</p>
+            </div>
+            <div class="p-3 rounded-card bg-surface-subtle border border-border">
+              <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Actual / Budget</span>
+              <p class="font-headline text-headline-md text-primary-text tabular-nums" data-design-text-token="headline-md">RM 6.40 / 45</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Campaign Tabs -->
+        <div role="tablist" aria-label="Campaign workspace tabs" class="flex flex-wrap items-center gap-1 bg-surface-card p-1.5 rounded-card border border-border w-fit shadow-sm">
+          <button type="button" onclick="switchCampTab(&#39;overview&#39;, this)" class="camp-tab px-4 py-2 rounded-button bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Overview</button>
+          <button type="button" onclick="switchCampTab(&#39;businesses&#39;, this)" class="camp-tab px-4 py-2 rounded-button text-muted-text hover:text-primary-text font-label text-label-md" data-design-text-token="label-md">Businesses (22)</button>
+          <button type="button" onclick="switchCampTab(&#39;activity&#39;, this)" class="camp-tab px-4 py-2 rounded-button text-muted-text hover:text-primary-text font-label text-label-md" data-design-text-token="label-md">Live Activity</button>
+          <button type="button" onclick="switchCampTab(&#39;results&#39;, this)" class="camp-tab px-4 py-2 rounded-button text-muted-text hover:text-primary-text font-label text-label-md" data-design-text-token="label-md">Call Results (5)</button>
+          <button type="button" onclick="switchCampTab(&#39;followups&#39;, this)" class="camp-tab px-4 py-2 rounded-button text-muted-text hover:text-primary-text font-label text-label-md" data-design-text-token="label-md">Follow-ups (2)</button>
+          <button type="button" onclick="switchCampTab(&#39;report&#39;, this)" class="camp-tab px-4 py-2 rounded-button text-muted-text hover:text-primary-text font-label text-label-md" data-design-text-token="label-md">Completion Report</button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <section id="camp-overview" class="camp-panel grid grid-cols-12 gap-gutter-lg items-start">
+          <article class="col-span-7 bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Recent Backend-Confirmed Events</h2>
+            <ul class="flex flex-col gap-2 text-body-sm">
+              <li class="p-3 rounded-card bg-surface-subtle border border-border flex items-center justify-between">
+                <span class="text-primary-text"><strong>10:28 AM</strong> — Calendar booking confirmed: Lumina Aesthetic Clinic (Thu 2:30 PM)</span>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Confirmed</span>
+              </li>
+              <li class="p-3 rounded-card bg-surface-subtle border border-border flex items-center justify-between">
+                <span class="text-primary-text"><strong>10:12 AM</strong> — Prospect requested callback: Glow Medical Spa (Tomorrow 11:00 AM)</span>
+                <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Follow-up</span>
+              </li>
+              <li class="p-3 rounded-card bg-surface-subtle border border-border flex items-center justify-between">
+                <span class="text-primary-text"><strong>09:45 AM</strong> — Prospect opted out: KL Skin Studio (DNC updated immediately)</span>
+                <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Opt-out</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="col-span-5 bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Pilot Summary</h2>
+            <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">3 of 4 connected clinics confirmed after-hours WhatsApp inquiry delays. 1 clinic opted out and was immediately suppressed.</p>
+            <a href="../call-detail-desktop/CallDetailDesktop.html" class="mt-2 px-4 min-h-[40px] rounded-button bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center" data-design-text-token="label-md">Inspect Top Call Report</a>
+          </article>
+        </section>
+
+        <!-- TAB 2: BUSINESSES -->
+        <section id="camp-businesses" hidden class="camp-panel bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm">
+          <h2 class="font-headline text-headline-md text-primary-text mb-3" data-design-text-token="headline-md">Campaign Businesses (22 Eligible)</h2>
+          <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">5 called in pilot batch • 17 queued pending founder expansion authorization.</p>
+        </section>
+
+        <!-- TAB 3: LIVE ACTIVITY -->
+        <section id="camp-activity" hidden class="camp-panel bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-2">
+          <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Live Execution Timeline</h2>
+          <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">09:15 AM Research completed → 09:20 AM Verification completed → 09:28 AM Strategies approved → 09:30 AM Pilot launched → 10:28 AM Demo confirmed.</p>
+        </section>
+
+        <!-- TAB 4: CALL RESULTS -->
+        <section id="camp-results" hidden class="camp-panel bg-surface-card border border-border rounded-card-lg overflow-hidden shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-border bg-surface-subtle/60 text-muted-text font-label text-label-sm">
+                <th class="py-3 px-4">Business</th>
+                <th class="py-3 px-4">Duration</th>
+                <th class="py-3 px-4">Buying Intent</th>
+                <th class="py-3 px-4">Observed Reaction</th>
+                <th class="py-3 px-4 text-right">Report</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border text-body-sm">
+              <tr>
+                <td class="py-3 px-4 font-title text-primary-text">Lumina Aesthetic Clinic</td>
+                <td class="py-3 px-4 tabular-nums text-muted-text">3m 42s</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Interested</span></td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Receptive</span></td>
+                <td class="py-3 px-4 text-right"><a href="../call-detail-desktop/CallDetailDesktop.html" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Open Report</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- TAB 5: INTELLIGENT FOLLOW-UP MANAGEMENT -->
+        <section id="camp-followups" hidden class="camp-panel flex flex-col gap-gutter-md">
+          <div class="bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Follow-up Queue &amp; Policy</h2>
+                <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Billie uses prior call transcripts so follow-ups never repeat cold-call introductions. Opt-outs are suppressed immediately.</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Needs Review (1)</span>
+                <span class="px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Scheduled (1)</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-card bg-surface-subtle border border-border flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="max-w-2xl flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Glow Medical Spa</span>
+                  <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Needs Review</span>
+                </div>
+                <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Previous outcome: Callback requested • Channel: WhatsApp • Agreed: Tomorrow 11:00 AM</p>
+                <p class="font-body text-body-sm text-primary-text" data-design-text-token="body-sm"><strong>Plan:</strong> Reference yesterday&#39;s conversation with Sarah about weekend WhatsApp backlog and share 20-min demo slots.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" class="px-3.5 min-h-[36px] rounded-button bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Approve Follow-up</button>
+                <button type="button" class="px-3.5 min-h-[36px] rounded-button bg-surface-card border border-border font-label text-label-sm text-primary-text" data-design-text-token="label-sm">Edit</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: CAMPAIGN COMPLETION REPORT -->
+        <section id="camp-report" hidden class="camp-panel flex flex-col gap-gutter-lg">
+          <article class="bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Campaign Completion &amp; Intelligence Report</h2>
+                <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Metrics use actual pilot denominators (n = 5 calls attempted). Insufficient sample size for causal hook ranking.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <a href="../campaign-new-desktop/CampaignNewDesktop.html" class="px-4 min-h-[40px] rounded-button bg-surface-subtle border border-border font-label text-label-md text-primary-text inline-flex items-center" data-design-text-token="label-md">Duplicate &amp; Refine</a>
+                <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="px-4 min-h-[40px] rounded-button bg-primary text-on-primary font-label text-label-md inline-flex items-center" data-design-text-token="label-md">Review Proposed Lessons</a>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-gutter-sm">
+              <div class="p-3 rounded-card bg-surface-subtle border border-border">
+                <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Total Cost</span>
+                <p class="font-headline text-title-lg text-primary-text tabular-nums" data-design-text-token="title-lg">RM 6.40</p>
+              </div>
+              <div class="p-3 rounded-card bg-surface-subtle border border-border">
+                <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Cost / Qualified Lead</span>
+                <p class="font-headline text-title-lg text-primary-text tabular-nums" data-design-text-token="title-lg">RM 2.13 (n=3)</p>
+              </div>
+              <div class="p-3 rounded-card bg-surface-subtle border border-border">
+                <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Cost / Confirmed Demo</span>
+                <p class="font-headline text-title-lg text-primary-text tabular-nums" data-design-text-token="title-lg">RM 6.40 (n=1)</p>
+              </div>
+              <div class="p-3 rounded-card bg-surface-subtle border border-border">
+                <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Top Confirmed Problem</span>
+                <p class="font-title text-title-md text-primary-text" data-design-text-token="title-md">After-hours WhatsApp</p>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchCampTab(tab, btn) {
+      document.querySelectorAll('.camp-panel').forEach(p => { p.hidden = p.id !== 'camp-' + tab; });
+      document.querySelectorAll('.camp-tab').forEach(b => {
+        b.className = 'camp-tab px-4 py-2 rounded-button text-muted-text hover:text-primary-text font-label text-label-md';
+      });
+      btn.className = 'camp-tab px-4 py-2 rounded-button bg-primary text-on-primary font-label text-label-md';
+    }
+  </script>
+
+
+</body></html>

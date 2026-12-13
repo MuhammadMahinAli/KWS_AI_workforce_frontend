@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prospects — KWS Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1767E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#002C6F',
+        'primary-soft': '#EEF0FF',
+        'deep-blue': '#1046B5',
+        'on-deep-blue': '#FFFFFF',
+        'background': '#EDF4FF',
+        'on-background': '#101828',
+        'surface': '#EDF4FF',
+        'on-surface': '#101828',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#101828',
+        'surface-subtle': '#F5F9FF',
+        'surface-glass': '#F7FAFF',
+        'primary-text': '#101828',
+        'secondary-text': '#667085',
+        'muted-text': '#555F73',
+        'border': '#DCE6F4',
+        'border-strong': '#BDC7DE',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#005320',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#6E3900',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'button': '12px',
+        'button-lg': '16px',
+        'card': '20px',
+        'card-lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Permanent Compact Left Sidebar (Shell Parity) -->
+    <aside class="w-[240px] min-h-[1024px] shrink-0 bg-surface-card border-r border-border flex flex-col justify-between p-gutter-md sticky top-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../today-desktop/TodayDesktop.html" class="flex items-center gap-gutter-sm px-2 py-1.5 rounded-button focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="w-9 h-9 rounded-button bg-gradient-to-br from-primary to-deep-blue flex items-center justify-center text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">graphic_eq</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-primary-text leading-tight" data-design-text-token="title-md">KWS Flow</span>
+            <span class="font-body text-label-sm text-muted-text" data-design-text-token="label-sm">AI Sales Workspace</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-1">
+          <a href="../today-desktop/TodayDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wb_sunny</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Today</span>
+          </a>
+          <a href="../prospects-desktop/ProspectsDesktop.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button bg-primary-soft text-primary font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Prospects</span>
+          </a>
+          <a href="../calls-desktop/CallsDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Calls</span>
+          </a>
+          <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Employee</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-1 pt-gutter-md border-t border-border">
+        <a href="../settings-desktop/SettingsDesktop.html" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Settings &amp; Integrations</span>
+        </a>
+        <a href="#help" class="flex items-center gap-gutter-sm px-3 min-h-[44px] rounded-button text-muted-text hover:bg-surface-subtle hover:text-primary-text font-body transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help_outline</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Help &amp; Support</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar (Shell Parity) -->
+      <header class="h-16 bg-surface-glass/85 backdrop-blur-md border-b border-border px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">KWS Flow</span>
+          <span class="material-symbols-outlined text-[16px] text-muted-text" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-lg text-primary-text" data-design-text-token="label-lg">Prospects</span>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-soft text-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            Demonstration Mode
+          </span>
+
+          <a href="../ai-employee-desktop/AiEmployeeDesktop.html" class="inline-flex items-center gap-gutter-sm px-3.5 min-h-[40px] rounded-button bg-surface-card border border-border text-muted-text hover:border-primary hover:text-primary-text transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Ask Billie...</span>
+          </a>
+
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-button bg-surface-card border border-border text-muted-text hover:text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums" aria-hidden="true">3</span>
+          </button>
+
+          <button type="button" class="flex items-center gap-gutter-sm pl-1 pr-2 py-1 rounded-full hover:bg-surface-card transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB02v4U65QoedKDxjIQia_M5ShIwq7VjMgtK97N4-Bx1dYwd8Vq-urSLnA7PdXq8J9Q7IVMbQL6aq8ZxwTyy2i9gT_karn9A-ZeD73JS2Blix2OwuJUYO3y0nrwv26ry2OPFV_Z0pRhJ3QzzdE7onywzJ5e06a4I41J-gzRTbmY7tnANnShEOckTZYIp2-Wtt42uan9Hp4TygjEeZIXuslkPkhwX33ogBZhv3JJf5ikYBxDIsc" alt="Mahin" class="w-8 h-8 rounded-full object-cover border border-border">
+            <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Mahin</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Page Header & Top Controls -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-primary-text" data-design-text-token="headline-lg">Prospects</h1>
+            <p class="font-body text-body-md text-muted-text" data-design-text-token="body-md">Discover, research, and qualify Malaysian SMEs before Billie reaches out.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="document.getElementById(&#39;find-businesses-modal&#39;).hidden = false;" class="inline-flex items-center gap-gutter-sm px-4 min-h-[44px] rounded-button bg-gradient-to-r from-primary to-deep-blue text-on-primary font-label shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">travel_explore</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Find Businesses</span>
+            </button>
+            <button type="button" onclick="document.getElementById(&#39;csv-modal&#39;).hidden = false;" class="inline-flex items-center gap-gutter-sm px-4 min-h-[44px] rounded-button bg-surface-card border border-border text-primary-text font-label hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Import CSV</span>
+            </button>
+            <button type="button" onclick="document.getElementById(&#39;find-businesses-modal&#39;).hidden = false;" class="inline-flex items-center gap-gutter-sm px-4 min-h-[44px] rounded-button bg-surface-card border border-border text-primary-text font-label hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">language</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Import Website</span>
+            </button>
+            <button type="button" onclick="document.getElementById(&#39;add-prospect-modal&#39;).hidden = false;" class="inline-flex items-center gap-gutter-sm px-4 min-h-[44px] rounded-button bg-surface-card border border-border text-primary-text font-label hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Add Manually</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Search + Segmented Filter -->
+        <section class="bg-surface-card border border-border rounded-card p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md shadow-sm">
+          <div class="relative flex-1 min-w-[260px] max-w-md flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-muted-text absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" id="prospect-search" oninput="filterProspects()" placeholder="Search business, industry, or location..." class="w-full min-h-[44px] pl-10 pr-3.5 rounded-button bg-surface-subtle border border-border text-body-md text-primary-text placeholder:text-muted-text focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+
+          <div role="tablist" aria-label="Filter prospects by status" class="flex flex-wrap items-center gap-1 bg-surface-subtle p-1 rounded-button border border-border">
+            <button type="button" onclick="setStatusFilter(&#39;All&#39;, this)" class="status-tab px-3 py-1.5 rounded-sm bg-surface-card text-primary-text shadow-sm font-label text-label-md" data-design-text-token="label-md">All</button>
+            <button type="button" onclick="setStatusFilter(&#39;New&#39;, this)" class="status-tab px-3 py-1.5 rounded-sm text-muted-text hover:text-primary-text font-label text-label-md" data-design-text-token="label-md">New</button>
+            <button type="button" onclick="setStatusFilter(&#39;Interested&#39;, this)" class="status-tab px-3 py-1.5 rounded-sm text-muted-text hover:text-primary-text font-label text-label-md" data-design-text-token="label-md">Interested</button>
+            <button type="button" onclick="setStatusFilter(&#39;Follow-up&#39;, this)" class="status-tab px-3 py-1.5 rounded-sm text-muted-text hover:text-primary-text font-label text-label-md" data-design-text-token="label-md">Follow-up</button>
+            <button type="button" onclick="setStatusFilter(&#39;Demo booked&#39;, this)" class="status-tab px-3 py-1.5 rounded-sm text-muted-text hover:text-primary-text font-label text-label-md" data-design-text-token="label-md">Demo booked</button>
+            <button type="button" onclick="setStatusFilter(&#39;Closed&#39;, this)" class="status-tab px-3 py-1.5 rounded-sm text-muted-text hover:text-primary-text font-label text-label-md" data-design-text-token="label-md">Closed</button>
+          </div>
+        </section>
+
+        <!-- Bulk Selection Action Bar -->
+        <div id="bulk-bar" hidden class="bg-primary-soft border border-primary/30 rounded-card px-gutter-md py-3 flex items-center justify-between gap-gutter-md">
+          <span id="bulk-count" class="font-label text-label-lg text-on-primary-container" data-design-text-token="label-lg">0 prospects selected</span>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../prospect-detail-desktop/ProspectDetailDesktop.html" class="inline-flex items-center gap-gutter-sm px-4 min-h-[40px] rounded-button bg-surface-card border border-border text-primary-text font-label hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">psychology</span>
+              <span data-design-text-token="label-md">Research selected</span>
+            </a>
+            <a href="../calls-desktop/CallsDesktop.html" class="inline-flex items-center gap-gutter-sm px-4 min-h-[40px] rounded-button bg-primary text-on-primary font-label hover:bg-deep-blue transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+              <span data-design-text-token="label-md">Add to sales campaign</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Compact Selectable Desktop Table -->
+        <div data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-surface-card border border-border rounded-card-lg overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-subtle border-b border-border">
+                  <th scope="col" class="py-3.5 px-4 w-12">
+                    <input type="checkbox" aria-label="Select all prospects" onchange="toggleAllCheckboxes(this)" class="w-4 h-4 rounded-sm border-border-strong text-primary focus:ring-primary">
+                  </th>
+                  <th scope="col" class="py-3.5 px-4 font-label text-label-md text-muted-text"><span data-design-text-token="label-md">Business</span></th>
+                  <th scope="col" class="py-3.5 px-4 font-label text-label-md text-muted-text"><span data-design-text-token="label-md">Industry</span></th>
+                  <th scope="col" class="py-3.5 px-4 font-label text-label-md text-muted-text"><span data-design-text-token="label-md">Location</span></th>
+                  <th scope="col" class="py-3.5 px-4 font-label text-label-md text-muted-text"><span data-design-text-token="label-md">Contact &amp; Phone</span></th>
+                  <th scope="col" class="py-3.5 px-4 font-label text-label-md text-muted-text"><span data-design-text-token="label-md">Status</span></th>
+                  <th scope="col" class="py-3.5 px-4 font-label text-label-md text-muted-text"><span data-design-text-token="label-md">Last contact</span></th>
+                  <th scope="col" class="py-3.5 px-4 font-label text-label-md text-muted-text"><span data-design-text-token="label-md">Next action</span></th>
+                </tr>
+              </thead>
+              <tbody id="prospects-tbody" class="divide-y divide-border">
+                <tr class="prospect-row hover:bg-surface-subtle/60 cursor-pointer transition-colors duration-state-change" data-status="Demo booked" onclick="openProspectDrawer(&#39;Lumina Aesthetic Clinic&#39;, &#39;Aesthetic Clinic&#39;, &#39;Bangsar, Kuala Lumpur&#39;, &#39;Dr. Mei Ling Tan&#39;, &#39;+60 3-2284 9120&#39;, &#39;Demo booked&#39;)">
+                  <td class="py-3.5 px-4" onclick="event.stopPropagation()">
+                    <input type="checkbox" class="row-check w-4 h-4 rounded-sm border-border-strong text-primary focus:ring-primary" onchange="updateBulkBar()">
+                  </td>
+                  <td class="py-3.5 px-4 font-title text-title-md text-primary-text" data-design-text-token="title-md">Lumina Aesthetic Clinic</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-muted-text" data-design-text-token="body-md">Aesthetic Clinic</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-muted-text" data-design-text-token="body-md">Bangsar, KL</td>
+                  <td class="py-3.5 px-4">
+                    <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Dr. Mei Ling Tan</p>
+                    <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">+60 3-2284 9120</p>
+                  </td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Demo booked</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Today, 10:24 AM</td>
+                  <td class="py-3.5 px-4 font-label text-label-md text-primary" data-design-text-token="label-md">Confirm Thu 2:30 PM</td>
+                </tr>
+
+                <tr class="prospect-row hover:bg-surface-subtle/60 cursor-pointer transition-colors duration-state-change" data-status="Interested" onclick="openProspectDrawer(&#39;DentalCare Mont Kiara&#39;, &#39;Dental Clinic&#39;, &#39;Mont Kiara, Kuala Lumpur&#39;, &#39;Dr. Amirul Hakim&#39;, &#39;+60 3-6201 4480&#39;, &#39;Interested&#39;)">
+                  <td class="py-3.5 px-4" onclick="event.stopPropagation()">
+                    <input type="checkbox" class="row-check w-4 h-4 rounded-sm border-border-strong text-primary focus:ring-primary" onchange="updateBulkBar()">
+                  </td>
+                  <td class="py-3.5 px-4 font-title text-title-md text-primary-text" data-design-text-token="title-md">DentalCare Mont Kiara</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-muted-text" data-design-text-token="body-md">Dental Clinic</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-muted-text" data-design-text-token="body-md">Mont Kiara, KL</td>
+                  <td class="py-3.5 px-4">
+                    <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Dr. Amirul Hakim</p>
+                    <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">+60 3-6201 4480</p>
+                  </td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Interested</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Today, 09:58 AM</td>
+                  <td class="py-3.5 px-4 font-label text-label-md text-primary" data-design-text-token="label-md">Send pricing deck</td>
+                </tr>
+
+                <tr class="prospect-row hover:bg-surface-subtle/60 cursor-pointer transition-colors duration-state-change" data-status="Follow-up" onclick="openProspectDrawer(&#39;Apex Fitness Studio&#39;, &#39;Gym &amp; Fitness&#39;, &#39;Damansara Uptown, PJ&#39;, &#39;Jason Lim&#39;, &#39;+60 12-384 7710&#39;, &#39;Follow-up&#39;)">
+                  <td class="py-3.5 px-4" onclick="event.stopPropagation()">
+                    <input type="checkbox" class="row-check w-4 h-4 rounded-sm border-border-strong text-primary focus:ring-primary" onchange="updateBulkBar()">
+                  </td>
+                  <td class="py-3.5 px-4 font-title text-title-md text-primary-text" data-design-text-token="title-md">Apex Fitness Studio</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-muted-text" data-design-text-token="body-md">Gym &amp; Fitness</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-muted-text" data-design-text-token="body-md">Petaling Jaya</td>
+                  <td class="py-3.5 px-4">
+                    <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Jason Lim</p>
+                    <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">+60 12-384 7710</p>
+                  </td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md" data-design-text-token="label-md">Follow-up</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Today, 09:31 AM</td>
+                  <td class="py-3.5 px-4 font-label text-label-md text-primary" data-design-text-token="label-md">Callback at 4:00 PM</td>
+                </tr>
+
+                <tr class="prospect-row hover:bg-surface-subtle/60 cursor-pointer transition-colors duration-state-change" data-status="New" onclick="openProspectDrawer(&#39;Glow Medical Spa&#39;, &#39;Aesthetic Clinic&#39;, &#39;Gurney Drive, Penang&#39;, &#39;Siti Nurhaliza&#39;, &#39;+60 4-226 8830&#39;, &#39;New&#39;)">
+                  <td class="py-3.5 px-4" onclick="event.stopPropagation()">
+                    <input type="checkbox" class="row-check w-4 h-4 rounded-sm border-border-strong text-primary focus:ring-primary" onchange="updateBulkBar()">
+                  </td>
+                  <td class="py-3.5 px-4 font-title text-title-md text-primary-text" data-design-text-token="title-md">Glow Medical Spa</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-muted-text" data-design-text-token="body-md">Aesthetic Clinic</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-muted-text" data-design-text-token="body-md">Penang</td>
+                  <td class="py-3.5 px-4">
+                    <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Siti Nurhaliza</p>
+                    <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">+60 4-226 8830</p>
+                  </td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-surface-subtle border border-border text-muted-text font-label text-label-md" data-design-text-token="label-md">New</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Not called yet</td>
+                  <td class="py-3.5 px-4 font-label text-label-md text-primary" data-design-text-token="label-md">Add to campaign</td>
+                </tr>
+
+                <tr class="prospect-row hover:bg-surface-subtle/60 cursor-pointer transition-colors duration-state-change" data-status="Closed" onclick="openProspectDrawer(&#39;Kopitiam Heritage Sdn Bhd&#39;, &#39;Restaurant&#39;, &#39;Johor Bahru&#39;, &#39;Kenji Tan&#39;, &#39;+60 7-331 5920&#39;, &#39;Closed&#39;)">
+                  <td class="py-3.5 px-4" onclick="event.stopPropagation()">
+                    <input type="checkbox" class="row-check w-4 h-4 rounded-sm border-border-strong text-primary focus:ring-primary" onchange="updateBulkBar()">
+                  </td>
+                  <td class="py-3.5 px-4 font-title text-title-md text-primary-text" data-design-text-token="title-md">Kopitiam Heritage Sdn Bhd</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-muted-text" data-design-text-token="body-md">Restaurant</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-muted-text" data-design-text-token="body-md">Johor Bahru</td>
+                  <td class="py-3.5 px-4">
+                    <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Kenji Tan</p>
+                    <p class="font-body text-body-sm text-muted-text tabular-nums" data-design-text-token="body-sm">+60 7-331 5920</p>
+                  </td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-surface-subtle border border-border text-muted-text font-label text-label-md" data-design-text-token="label-md">Closed</span></td>
+                  <td class="py-3.5 px-4 font-body text-body-sm text-muted-text" data-design-text-token="body-sm">2 days ago</td>
+                  <td class="py-3.5 px-4 font-body text-body-sm text-muted-text" data-design-text-token="body-sm">No action needed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Prospect Modal -->
+  <div id="add-prospect-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-text/20 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+        <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Add prospect</h2>
+        <button type="button" onclick="document.getElementById(&#39;add-prospect-modal&#39;).hidden = true;" aria-label="Close modal" class="w-10 h-10 rounded-button border border-border flex items-center justify-center text-muted-text">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="col-span-2 flex flex-col gap-1">
+          <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Business name</span>
+          <input type="text" placeholder="e.g. Serene Dental Bangsar" class="min-h-[44px] px-3.5 rounded-button border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Industry</span>
+          <select class="min-h-[44px] px-3.5 rounded-button border border-border text-body-md">
+            <option>Aesthetic Clinic</option>
+            <option>Dental Clinic</option>
+            <option>Salon</option>
+            <option>Gym</option>
+            <option>Real Estate</option>
+            <option>Restaurant</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Phone (+60)</span>
+          <input type="tel" placeholder="+60 12-345 6789" class="min-h-[44px] px-3.5 rounded-button border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Contact person</span>
+          <input type="text" placeholder="Optional" class="min-h-[44px] px-3.5 rounded-button border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Location</span>
+          <input type="text" placeholder="e.g. Kuala Lumpur" class="min-h-[44px] px-3.5 rounded-button border border-border text-body-md">
+        </label>
+        <label class="col-span-2 flex items-center gap-2 pt-1">
+          <input type="checkbox" checked class="w-4 h-4 rounded-sm border-border-strong text-primary">
+          <span class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Authorized for AI voice outreach (PDPA compliant)</span>
+        </label>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;add-prospect-modal&#39;).hidden = true;" class="px-4 min-h-[44px] rounded-button border border-border font-label text-primary-text" data-design-text-token="label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;add-prospect-modal&#39;).hidden = true;" class="px-5 min-h-[44px] rounded-button bg-primary text-on-primary font-label" data-design-text-token="label-lg">Save prospect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSV Import Modal -->
+  <div id="csv-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-text/20 backdrop-blur-sm">
+    <div class="w-full max-w-xl bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+        <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Import prospects from CSV</h2>
+        <button type="button" onclick="document.getElementById(&#39;csv-modal&#39;).hidden = true;" aria-label="Close modal" class="w-10 h-10 rounded-button border border-border flex items-center justify-center text-muted-text">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 text-label-md text-muted-text">
+        <span class="px-2.5 py-1 rounded-full bg-primary text-on-primary" data-design-text-token="label-md">1. Upload</span>
+        <span>→</span>
+        <span class="px-2.5 py-1 rounded-full bg-surface-subtle" data-design-text-token="label-md">2. Map &amp; Validate</span>
+        <span>→</span>
+        <span class="px-2.5 py-1 rounded-full bg-surface-subtle" data-design-text-token="label-md">3. Confirm</span>
+      </div>
+      <div class="border-2 border-dashed border-border-strong rounded-card p-gutter-xl text-center bg-surface-subtle flex flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">cloud_upload</span>
+        <p class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Drop your CSV file here, or browse</p>
+        <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Automatic +60 phone validation and duplicate detection included</p>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;csv-modal&#39;).hidden = true;" class="px-4 min-h-[44px] rounded-button border border-border font-label text-primary-text" data-design-text-token="label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;csv-modal&#39;).hidden = true;" class="px-5 min-h-[44px] rounded-button bg-primary text-on-primary font-label" data-design-text-token="label-lg">Continue to mapping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prospect Detail Drawer -->
+  <div id="prospect-drawer" hidden class="fixed inset-0 z-40 flex justify-end bg-primary-text/20 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-surface-card min-h-[1024px] border-l border-border p-gutter-lg flex flex-col justify-between shadow-xl overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between pb-gutter-sm border-b border-border">
+          <div>
+            <h2 id="pd-name" class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Lumina Aesthetic Clinic</h2>
+            <p id="pd-meta" class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Aesthetic Clinic • Bangsar, Kuala Lumpur</p>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;prospect-drawer&#39;).hidden = true;" aria-label="Close prospect profile" class="w-10 h-10 rounded-button border border-border flex items-center justify-center text-muted-text">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="bg-surface-subtle border border-border rounded-card p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-muted-text" data-design-text-token="label-md">AI Lead Qualification</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">High Fit (92%)</span>
+          </div>
+          <p class="font-body text-body-md text-primary-text" data-design-text-token="body-md">Receives 40+ daily WhatsApp and phone inquiries; front desk misses after-hours bookings. Strong fit for KWS AI Receptionist.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-primary-text" data-design-text-token="title-md">Latest conversation summary</h3>
+          <p class="font-body text-body-md text-muted-text" data-design-text-token="body-md">Billie spoke with Dr. Mei Ling for 3m 42s. She requested a live demonstration on Thursday at 2:30 PM MYT covering bilingual EN/BM booking.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-md border-t border-border">
+        <a href="../prospect-detail-desktop/ProspectDetailDesktop.html" class="flex-1 min-h-[44px] rounded-button bg-primary text-on-primary font-label inline-flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">psychology</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Open AI Research Report</span>
+        </a>
+        <button type="button" onclick="document.getElementById(&#39;call-auth-modal&#39;).hidden = false;" class="px-4 min-h-[44px] rounded-button border border-border font-label text-primary-text" data-design-text-token="label-lg">Call</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Find Businesses Modal (Module 1) -->
+  <div id="find-businesses-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-text/20 backdrop-blur-sm">
+    <div class="w-full max-w-2xl bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between pb-gutter-sm border-b border-border">
+        <div>
+          <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Find Businesses &amp; Import</h2>
+          <p class="font-body text-body-sm text-muted-text" data-design-text-token="body-sm">Describe the Malaysian businesses you want to discover using ordinary language.</p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;find-businesses-modal&#39;).hidden = true;" aria-label="Close modal" class="w-10 h-10 rounded-button border border-border flex items-center justify-center text-muted-text">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Industry</span>
+          <input type="text" value="Aesthetic clinics" class="min-h-[44px] px-3 rounded-button border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Location</span>
+          <input type="text" value="Bangsar &amp; Mont Kiara, KL" class="min-h-[44px] px-3 rounded-button border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-primary-text" data-design-text-token="label-md">Number of businesses</span>
+          <input type="number" value="15" class="min-h-[44px] px-3 rounded-button border border-border text-body-md">
+        </label>
+      </div>
+      <div class="p-3 rounded-card bg-warning-container/60 border border-warning/30">
+        <p class="font-body text-body-sm text-on-warning-container" data-design-text-token="body-sm"><strong>Compliance Notice:</strong> Finding a public business phone number does not automatically authorize contacting it. Review contact eligibility before calling. (Connect Business Discovery in Settings for live results.)</p>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;find-businesses-modal&#39;).hidden = true;" class="px-4 min-h-[44px] rounded-button border border-border font-label text-primary-text" data-design-text-token="label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;find-businesses-modal&#39;).hidden = true;" class="px-5 min-h-[44px] rounded-button bg-primary text-on-primary font-label" data-design-text-token="label-lg">Import Selected (Demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call Authorization Dialog -->
+  <div id="call-auth-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-text/20 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-surface-card border border-border rounded-card-lg p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Authorize AI call</h2>
+      <p class="font-body text-body-md text-muted-text" data-design-text-token="body-md">Confirm Billie is authorized to place an outbound call to this business under your approved sales instructions. (Disabled in Demonstration Mode)</p>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;call-auth-modal&#39;).hidden = true;" class="px-4 min-h-[44px] rounded-button border border-border font-label text-primary-text" data-design-text-token="label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;call-auth-modal&#39;).hidden = true;" class="px-5 min-h-[44px] rounded-button bg-primary text-on-primary font-label" data-design-text-token="label-lg">Authorize</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentStatus = 'All';
+    function setStatusFilter(status, btn) {
+      currentStatus = status;
+      document.querySelectorAll('.status-tab').forEach(b => {
+        b.className = 'status-tab px-3 py-1.5 rounded-sm text-muted-text hover:text-primary-text font-label text-label-md';
+      });
+      btn.className = 'status-tab px-3 py-1.5 rounded-sm bg-surface-card text-primary-text shadow-sm font-label text-label-md';
+      filterProspects();
+    }
+    function filterProspects() {
+      const q = document.getElementById('prospect-search').value.toLowerCase();
+      document.querySelectorAll('.prospect-row').forEach(row => {
+        const matchesStatus = currentStatus === 'All' || row.dataset.status === currentStatus;
+        const matchesText = row.textContent.toLowerCase().includes(q);
+        row.hidden = !(matchesStatus && matchesText);
+      });
+    }
+    function updateBulkBar() {
+      const count = document.querySelectorAll('.row-check:checked').length;
+      const bar = document.getElementById('bulk-bar');
+      bar.hidden = count === 0;
+      document.getElementById('bulk-count').textContent = count + (count === 1 ? ' prospect selected' : ' prospects selected');
+    }
+    function toggleAllCheckboxes(master) {
+      document.querySelectorAll('.row-check').forEach(cb => { cb.checked = master.checked; });
+      updateBulkBar();
+    }
+    function openProspectDrawer(name, industry, loc, contact, phone, status) {
+      document.getElementById('pd-name').textContent = name;
+      document.getElementById('pd-meta').textContent = industry + ' • ' + loc + ' • ' + phone;
+      document.getElementById('prospect-drawer').hidden = false;
+    }
+  </script>
+
+
+</body></html>
