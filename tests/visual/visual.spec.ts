@@ -35,6 +35,9 @@ const OUT_DIR = path.join(
 );
 
 test.describe("Visual fidelity & multi-viewport overflow verification", () => {
+  // Include cold Next.js route compilation and all desktop and mobile captures.
+  test.describe.configure({ timeout: 90_000 });
+
   test("Capture all 10 desktop & 10 mobile Next.js screenshots with zero broken images or horizontal overflow", async ({
     page,
   }) => {

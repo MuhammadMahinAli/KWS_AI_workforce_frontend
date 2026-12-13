@@ -37,3 +37,11 @@
   - `npm run test`: passed (`vitest run`, 3 test files / 10 unit tests)
   - `npm run test:e2e`: passed (`playwright test tests/e2e`, 5 passed in 12.8s)
   - `npm run test:visual`: passed (`playwright test tests/visual`, 2 passed in 32.7s)
+
+## Connected Billie Chat — 2026-12-13
+
+- Connected founder sign-in, chat history, streaming replies, PDF review and explicit knowledge and memory decisions to the existing BFF routes. Reloads show the saved task. An interrupted turn can reuse its original key without duplicating the task.
+- Verified against the compiled backend at `1857ee89b051d6fad1ae936101d736e1fbe7bef0` and a disposable MongoDB replica set. The vendored OpenAPI contract and generated TypeScript definitions matched that backend revision byte-for-byte.
+- Remediated advisories in Zod, Next.js's PostCSS dependency and the Vitest toolchain while retaining Next.js 15 and the Stitch layout. The browser test confirmed that the owner bearer stayed server-side and that an unauthenticated read and cross-origin write were rejected.
+- Clean install, lint, type checking and production build passed. All 12 unit tests, five demo browser tests, one connected browser test and two visual checks passed. Both npm audits reported zero known vulnerabilities.
+- Connected discovery and strategy approvals, CSV review, staging and provider acceptance remain open. See [the next task](NEXT_TASK.md).

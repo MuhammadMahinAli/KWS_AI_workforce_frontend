@@ -3,6 +3,8 @@ import "./globals.css";
 import { AppProviders } from "@/providers/AppProviders";
 import { getAppMode } from "@/lib/config/env";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: {
     default: "KWS Flow — AI Sales Workspace",

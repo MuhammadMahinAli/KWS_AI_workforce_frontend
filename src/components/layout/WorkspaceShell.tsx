@@ -9,6 +9,7 @@ import { useDemoStore } from "@/stores/demo-store";
 import { AskBillieDrawer } from "@/components/chat/AskBillieDrawer";
 import { ActionReviewDrawer } from "@/components/layout/ActionReviewDrawer";
 import { ToastHost } from "@/components/ui/ToastHost";
+import { useAppMode } from "@/providers/AppProviders";
 
 export type NavSection = "today" | "prospects" | "calls" | "ai-employee" | "settings";
 
@@ -57,7 +58,7 @@ export function WorkspaceShell({
 }: WorkspaceShellProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const appMode = useUiStore((s) => s.appMode);
+  const appMode = useAppMode();
   const openAskBillie = useUiStore((s) => s.openAskBillie);
   const openActionDrawer = useUiStore((s) => s.openActionDrawer);
   const actionItems = useDemoStore((s) => s.actionItems);
@@ -66,7 +67,7 @@ export function WorkspaceShell({
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
   const handleNotificationClick = () => {
-    const first = actionItems[0];
+    const first = appMode === "demo" ? actionItems[0] : undefined;
     if (first) {
       openActionDrawer(first);
     } else {
@@ -213,7 +214,7 @@ export function WorkspaceShell({
 
                 <button
                   type="button"
-                  onClick={() => openAskBillie()}
+                  onClick={() => appMode === "connected" ? router.push("/ai-employee") : openAskBillie()}
                   className="inline-flex items-center gap-gutter-sm px-3.5 min-h-[40px] rounded-button bg-surface-card border border-border text-muted-text hover:border-primary hover:text-primary-text transition-colors duration-state-change"
                 >
                   <MaterialIcon
@@ -226,11 +227,11 @@ export function WorkspaceShell({
                 <button
                   type="button"
                   onClick={handleNotificationClick}
-                  aria-label={`Notifications (${actionItems.length} unread)`}
+                  aria-label={appMode === "demo" ? `Notifications (${actionItems.length} unread)` : "Notifications"}
                   className="relative inline-flex items-center justify-center w-10 h-10 rounded-button bg-surface-card border border-border text-muted-text hover:text-primary-text hover:bg-surface-subtle transition-colors duration-state-change"
                 >
                   <MaterialIcon name="notifications" className="text-[20px]" />
-                  {actionItems.length > 0 ? (
+                  {appMode === "demo" && actionItems.length > 0 ? (
                     <span
                       className="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums"
                       aria-hidden="true"
@@ -313,7 +314,7 @@ export function WorkspaceShell({
             </div>
             <div className="flex items-center gap-gutter-sm">
               <span className="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-container font-label text-label-sm">
-                {appMode === "connected" ? "Live" : "Demo"}
+                {appMode === "connected" ? "Connected" : "Demo"}
               </span>
               <button
                 type="button"
@@ -322,7 +323,7 @@ export function WorkspaceShell({
                 className="relative w-10 h-10 rounded-button bg-surface-card border border-border flex items-center justify-center text-muted-text"
               >
                 <MaterialIcon name="notifications" className="text-[20px]" />
-                {actionItems.length > 0 ? (
+                {appMode === "demo" && actionItems.length > 0 ? (
                   <span
                     className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary text-label-sm flex items-center justify-center tabular-nums"
                     aria-hidden="true"

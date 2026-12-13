@@ -3,12 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useUiStore } from "@/stores/ui-store";
+import { useAppMode } from "@/providers/AppProviders";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 
 export default function LoginPage() {
   const router = useRouter();
-  const appMode = useUiStore((s) => s.appMode);
+  const appMode = useAppMode();
   const [name, setName] = useState("Mahin");
   const [passcode, setPasscode] = useState("");
   const [error, setError] = useState<string | null>(null);

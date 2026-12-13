@@ -264,6 +264,10 @@ export interface BillieTask {
     | "completed"
     | "awaiting_approval"
     | "needs_information"
+    | "draft"
+    | "scheduled"
+    | "running"
+    | "paused"
     | "cancelled"
     | "failed";
   card: BillieTaskCard;

@@ -4,7 +4,7 @@ Next.js App Router frontend for **KWS Flow**, powered by **Billie** (AI Business
 
 ## Prerequisites
 
-- **Node.js**: 24 LTS (or >= 20)
+- **Node.js**: 24 LTS for development and verification
 - **npm**: 10+
 
 ## Environment Setup
@@ -38,6 +38,7 @@ npm run typecheck    # Run TypeScript strict typecheck
 npm run test         # Run Vitest unit tests
 npm run test:e2e     # Run Playwright end-to-end user journey tests
 npm run test:visual  # Run Playwright visual & 9-viewport overflow checks
+npm run test:connected  # Verify Billie Chat against local Express and disposable MongoDB
 ```
 
 ## Documentation
